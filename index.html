@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #ffe6eb;
+      margin: 0;
+      padding: 0;
+    }
+    h1 {
+      margin-top: 100px;
+      font-size: 2.5em;
+      color: #d6336c;
+    }
+    button {
+      margin: 20px;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      position: relative;
+    }
+    .yes { background: #ff4d6d; color: white; }
+    .no { background: #999; color: white; }
+    button:hover { transform: scale(1.1); }
+    .popup {
+      display: none;
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+    .popup img {
+      width: 100px;
+      margin: 20px 0;
+    }
+    #feedbackForm {
+      display: none;
+      margin-top: 30px;
+    }
+    textarea {
+      width: 80%;
+      height: 100px;
+      margin: 10px 0;
+      padding: 10px;
+      font-size: 1em;
+    }
+    input[type="submit"] {
+      background: #d6336c;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    #customMessage {
+      margin-top: 10px;
+      font-style: italic;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="mainHeading">Will you be my Valentine?</h1>
+  <div id="buttons">
+    <button id="yesBtn" class="yes" onclick="showYes()">Yes 💕</button>
+    <button id="noBtn" class="no" onclick="showNo()">No 😢</button>
+  </div>
+
+  <!-- No Popup -->
+  <div id="noPopup" class="popup">
+    <h2 id="noMessage">Do you hate me? 😭</h2>
+    <img src="https://emojicdn.elk.sh/😭" alt="crying sticker">
+    <br>
+    <button onclick="retry()">Try Again</button>
+  </div>
+
+  <!-- Yes Popup -->
+  <div id="yesPopup" class="popup">
+    <h2>You make me the happiest man in the world! 🎉</h2>
+    <img src="https://emojicdn.elk.sh/🥰" alt="cute sticker">
+    <p>Don't click away just yet!</p>
+    <button onclick="showForm()">Click Here</button>
+  </div>
+
+  <!-- Feedback Form -->
+  <div id="feedbackForm">
+    <h2 id="formHeading">Boyfriend Feedback Form</h2>
+    <form action="https://formspree.io/f/xojlngqq" method="POST">
+      <textarea name="feedback" placeholder="Write your feedback here..."></textarea><br>
+      <div id="customMessage">
+        Aanya, pls give feedback for me. I'm trying my best but it's been way too long since I was in a relationship 😘😜
+      </div>
+      <input type="submit" value="Send">
+    </form>
+  </div>
+
+  <script>
+    let yesBtn = document.getElementById('yesBtn');
+    let noBtn = document.getElementById('noBtn');
+    let noMessage = document.getElementById('noMessage');
+    let yesSize = 1.0; // initial scale
+    let noOffset = 0;  // initial offset
+    let noClicks = 0;  // count clicks on No
+
+    const funnyMessages = [
+      "Do you hate me? 😭",
+      "Are you serious? 🤨",
+      "You really mean that? 😳",
+      "Ouch... my poor heart 💔",
+      "You're just teasing me, right? 😉",
+      "Okay now you're being cruel 😅",
+      "Fuck off... Just tap yes atp 😤"
+    ];
+
+    function showNo() {
+      document.getElementById('noPopup').style.display = 'block';
+      // increase yes button size
+      yesSize += 0.2;
+      yesBtn.style.transform = `scale(${yesSize})`;
+      // move no button away a bit
+      noOffset += 20; // pixels each time
+      noBtn.style.left = `${noOffset}px`;
+
+      // update funny message
+      noMessage.textContent = funnyMessages[Math.min(noClicks, funnyMessages.length - 1)];
+      noClicks++;
+    }
+
+    function retry() {
+      document.getElementById('noPopup').style.display = 'none';
+    }
+
+    function showYes() {
+      document.getElementById('yesPopup').style.display = 'block';
+    }
+
+    function showForm() {
+      document.getElementById('yesPopup').style.display = 'none'; // hide popup
+      document.getElementById('feedbackForm').style.display = 'block'; // show form
+      document.getElementById('buttons').style.display = 'none'; // hide Yes/No buttons
+      document.getElementById('mainHeading').style.display = 'none'; // hide original heading
+    }
+  </script>
+
+</body>
+</html>
